@@ -11,12 +11,18 @@ class PrivateRoute extends React.Component {
 
   componentDidMount() {
     this.getInfo()
+    this.unsubscribe = store.subscribe(() => this.getInfo())
+  }
+
+  componentWillUnmount() {
+    if (this.unsubscribe) this.unsubscribe()
   }
 
   getInfo() {
-    this.setState({
-      isAuthenticated: store.getState().user.isAuthenticated
-    })
+    const isAuthenticated = store.getState().user.isAuthenticated
+    if (isAuthenticated !== this.state.isAuthenticated) {
+      this.setState({ isAuthenticated })
+    }
   }
 
   render() {
